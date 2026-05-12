@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Blog</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <h2>📝 MyBlog</h2>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href='/'>Home</a></li>
+
+            {% if user.is_authenticated %}
+
+                <li>
+                    <a href="/create-post/">Create Post</a>
+                </li>
+
+                <li>
+                    Welcome, {{ user.username }}
+                </li>
+
+                <li>
+                    <a href="/logout/">Logout</a>
+                </li>
+
+            {% else %}
+                <li>
+                    <a href="/register/">Register</a>
+                </li>
+
+                <li>
+                    <a href="/login/">Login</a>
+                </li>
+            {% endif %}
+        </ul>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>

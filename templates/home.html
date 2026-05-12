@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Latest Blog Posts</h1>
+
+<P>
+    Author : {{ post.author }}
+</p>
+
+{% for post in posts %}
+<div class="post-card">
+
+    {% if post.image %}
+
+        <img src="{{ post.image.url }}" class="post-image">
+
+    {% endif %}
+
+    <h2>
+        <a href="/post/{{ post.id }}">
+            {{ post.title }}
+        </a>
+    </h2>
+
+    <p>
+        {{ post.content|truncatewords:20 }}
+    </p>
+
+    <small>
+        {{ post.created_at }}
+    </small>
+
+</div>
+
+{% empty %}
+
+<p>No Post Available</p>
+
+{% endfor %}
+
+{% endblock %}
